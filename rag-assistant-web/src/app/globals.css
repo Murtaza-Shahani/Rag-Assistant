@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+  DocuRAG design tokens (spec Section 2).
+  In Tailwind v4, every --color-* defined in @theme becomes a utility class
+  automatically: --color-sidebar → bg-sidebar, text-sidebar, border-sidebar, etc.
+*/
+@theme {
+  /* Sidebar */
+  --color-sidebar: #0b1329; /* deep navy background */
+  --color-sidebar-hover: #16203d; /* hover state for menu items */
+  --color-sidebar-muted: #94a3b8; /* secondary text in the sidebar */
+
+  /* Brand (indigo gradient endpoints) */
+  --color-brand: #2563eb;
+  --color-brand-end: #4f46e5;
+
+  /* Main canvas and cards */
+  --color-canvas: #f8fafc; /* app background */
+  --color-surface: #ffffff; /* cards, tables, chat bubbles */
+  --color-surface-border: #e2e8f0; /* 1px card border */
+
+  /* Text */
+  --color-ink: #0f172a; /* primary text */
+  --color-ink-muted: #64748b; /* secondary text */
+
+  /* Layout: max width of page content. Creates the class max-w-page */
+  --container-page: 100%; /* full width; set e.g. 90rem to cap it */
+}
+
+/* "inline" is needed here because these values point to CSS variables
+   that next/font sets at runtime */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Custom utility: the brand gradient, used as class="bg-brand-gradient" */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand),
+    var(--color-brand-end)
+  );
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}

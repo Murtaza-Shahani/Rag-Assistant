@@ -1,0 +1,30 @@
+/Doc/
+/CLAUDE.md
+
+# Dependencies
+**/node_modules/
+**/.pnp.*
+
+# Environment files and secrets
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Build output and caches
+**/.next/
+**/out/
+**/build/
+**/dist/
+**/coverage/
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+*.tsbuildinfo
+
+# Logs and operating-system files
+**/*.log
+.DS_Store
+Thumbs.db
